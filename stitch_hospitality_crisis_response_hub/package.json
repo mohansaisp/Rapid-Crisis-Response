@@ -1,0 +1,21 @@
+{
+  "name": "stitch_hospitality_crisis_response_hub",
+  "version": "1.0.0",
+  "description": "",
+  "main": "patch_html_links.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.2.1",
+    "firebase": "^12.12.1"
+  },
+  "devDependencies": {
+    "firebase-tools": "^15.15.0"
+  }
+}

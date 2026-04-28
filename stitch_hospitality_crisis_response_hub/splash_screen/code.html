@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Crisis Respond - Splash</title>
+<!-- Google Fonts & Material Symbols -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#1b1c1c",
+                        "surface-dim": "#dcd9d9",
+                        "inverse-primary": "#ffb3ac",
+                        "surface-bright": "#fcf9f8",
+                        "tertiary-container": "#8f6a00",
+                        "surface-container-low": "#f6f3f2",
+                        "outline-variant": "#e4beba",
+                        "secondary-fixed-dim": "#a5c8ff",
+                        "surface-container-highest": "#e5e2e1",
+                        "surface-container-high": "#eae7e7",
+                        "on-tertiary-fixed-variant": "#5c4300",
+                        "surface-variant": "#e5e2e1",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#f8bd2a",
+                        "surface-tint": "#ba1a20",
+                        "secondary": "#005faf",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#715300",
+                        "surface": "#fcf9f8",
+                        "on-secondary-fixed-variant": "#004786",
+                        "on-primary-fixed-variant": "#930010",
+                        "on-secondary-fixed": "#001c3a",
+                        "outline": "#8f6f6c",
+                        "on-secondary-container": "#003567",
+                        "on-primary": "#ffffff",
+                        "background": "#fcf9f8",
+                        "on-primary-fixed": "#410003",
+                        "primary-fixed": "#ffdad6",
+                        "on-tertiary-container": "#fff3e3",
+                        "on-primary-container": "#fff2f0",
+                        "inverse-on-surface": "#f3f0ef",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "secondary-fixed": "#d4e3ff",
+                        "primary": "#af101a",
+                        "primary-fixed-dim": "#ffb3ac",
+                        "on-tertiary-fixed": "#261a00",
+                        "inverse-surface": "#303030",
+                        "secondary-container": "#54a0fe",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#ffdfa0",
+                        "primary-container": "#d32f2f",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#f0eded",
+                        "on-surface": "#1b1c1c",
+                        "on-surface-variant": "#5b403d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin": "24px",
+                        "lg": "24px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "gutter": "16px",
+                        "md": "16px",
+                        "base": "8px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Outfit", "sans-serif"],
+                        "headline-md": ["Outfit", "sans-serif"],
+                        "label-lg": ["Plus Jakarta Sans", "sans-serif"],
+                        "title-lg": ["Outfit", "sans-serif"],
+                        "body-md": ["Plus Jakarta Sans", "sans-serif"],
+                        "label-md": ["Plus Jakarta Sans", "sans-serif"],
+                        "title-md": ["Outfit", "sans-serif"],
+                        "body-lg": ["Plus Jakarta Sans", "sans-serif"],
+                        "display-lg": ["Outfit", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "headline-md": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "700" }],
+                        "title-lg": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.25px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "700" }],
+                        "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0.15px", "fontWeight": "500" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0.5px", "fontWeight": "400" }],
+                        "display-lg": ["57px", { "lineHeight": "64px", "letterSpacing": "-0.25px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Firebase Integration -->
+    <script type="module" src="/firebase-init.js"></script>
+</head>
+<body class="bg-background min-h-screen flex flex-col items-center justify-center relative overflow-hidden">
+<!-- Decorative subtle background element -->
+<div aria-hidden="true" class="absolute inset-0 z-0 opacity-20 pointer-events-none flex items-center justify-center">
+<div class="w-[800px] h-[800px] rounded-full bg-gradient-to-tr from-error-container to-transparent blur-3xl"></div>
+</div>
+<!-- Main Content Canvas -->
+<main class="relative z-10 flex flex-col items-center justify-center p-margin text-center w-full max-w-md">
+<!-- High Impact Logo/Icon Container -->
+<div class="mb-lg relative">
+<div class="absolute inset-0 bg-primary-container blur-2xl opacity-40 rounded-full"></div>
+<div class="w-24 h-24 bg-surface rounded-full shadow-sm flex items-center justify-center border-2 border-primary-fixed relative z-10">
+<span class="material-symbols-outlined text-[56px] text-primary" style="font-variation-settings: 'FILL' 1;">
+                    emergency
+                </span>
+</div>
+</div>
+<!-- Brand Name -->
+<h1 class="font-display-lg text-display-lg text-primary tracking-tight mb-sm uppercase">
+            CRISIS RESPOND
+        </h1>
+<!-- Tagline -->
+<p class="font-title-lg text-title-lg text-on-surface-variant max-w-[280px]">
+            Instant Emergency Response &amp; Coordination
+        </p>
+<!-- Loading Indicator -->
+<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="30" class="mt-xl w-48 h-xs bg-surface-container-high rounded-full overflow-hidden" role="progressbar">
+<div class="h-full bg-primary w-1/3 rounded-full"></div>
+</div>
+<!-- Status text -->
+<p class="font-label-md text-label-md text-on-surface-variant mt-sm uppercase tracking-widest">
+            Initializing Systems...
+        </p>
+</main>
+<script>
+    // Simulate loading and redirect to login page
+    setTimeout(() => {
+        window.location.href = '/login';
+    }, 3000);
+</script>
+</body></html>

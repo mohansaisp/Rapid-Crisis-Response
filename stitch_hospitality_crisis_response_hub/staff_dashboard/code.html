@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Crisis Response Dashboard</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-background": "#1b1c1c",
+                    "surface-dim": "#dcd9d9",
+                    "inverse-primary": "#ffb3ac",
+                    "surface-bright": "#fcf9f8",
+                    "tertiary-container": "#8f6a00",
+                    "surface-container-low": "#f6f3f2",
+                    "outline-variant": "#e4beba",
+                    "secondary-fixed-dim": "#a5c8ff",
+                    "surface-container-highest": "#e5e2e1",
+                    "surface-container-high": "#eae7e7",
+                    "on-tertiary-fixed-variant": "#5c4300",
+                    "surface-variant": "#e5e2e1",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed-dim": "#f8bd2a",
+                    "surface-tint": "#ba1a20",
+                    "secondary": "#005faf",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary": "#715300",
+                    "surface": "#fcf9f8",
+                    "on-secondary-fixed-variant": "#004786",
+                    "on-primary-fixed-variant": "#930010",
+                    "on-secondary-fixed": "#001c3a",
+                    "outline": "#8f6f6c",
+                    "on-secondary-container": "#003567",
+                    "on-primary": "#ffffff",
+                    "background": "#fcf9f8",
+                    "on-primary-fixed": "#410003",
+                    "primary-fixed": "#ffdad6",
+                    "on-tertiary-container": "#fff3e3",
+                    "on-primary-container": "#fff2f0",
+                    "inverse-on-surface": "#f3f0ef",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "secondary-fixed": "#d4e3ff",
+                    "primary": "#af101a",
+                    "primary-fixed-dim": "#ffb3ac",
+                    "on-tertiary-fixed": "#261a00",
+                    "inverse-surface": "#303030",
+                    "secondary-container": "#54a0fe",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed": "#ffdfa0",
+                    "primary-container": "#d32f2f",
+                    "error-container": "#ffdad6",
+                    "surface-container": "#f0eded",
+                    "on-surface": "#1b1c1c",
+                    "on-surface-variant": "#5b403d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin": "24px",
+                    "lg": "24px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "gutter": "16px",
+                    "md": "16px",
+                    "base": "8px",
+                    "xl": "32px"
+            },
+            "fontFamily": {
+                    "headline-lg": [
+                            "Inter"
+                    ],
+                    "headline-md": [
+                            "Inter"
+                    ],
+                    "label-lg": [
+                            "Inter"
+                    ],
+                    "title-lg": [
+                            "Inter"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ],
+                    "label-md": [
+                            "Inter"
+                    ],
+                    "title-md": [
+                            "Inter"
+                    ],
+                    "body-lg": [
+                            "Inter"
+                    ],
+                    "display-lg": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-md": [
+                            "28px",
+                            {
+                                    "lineHeight": "36px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "label-lg": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "letterSpacing": "0.1px",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "title-lg": [
+                            "22px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "letterSpacing": "0.25px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-md": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.5px",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "title-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "letterSpacing": "0.15px",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "body-lg": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "letterSpacing": "0.5px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "display-lg": [
+                            "57px",
+                            {
+                                    "lineHeight": "64px",
+                                    "letterSpacing": "-0.25px",
+                                    "fontWeight": "700"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+    </style>
+
+    <!-- Firebase Integration -->
+    <script type="module" src="/firebase-init.js"></script>
+</head>
+<body class="antialiased selection:bg-primary selection:text-on-primary min-h-screen">
+<!-- TopAppBar (Mobile) -->
+<header class="bg-white dark:bg-slate-950 fixed top-0 w-full z-50 border-b-2 border-slate-200 dark:border-slate-800 flex justify-between items-center h-14 px-4 md:hidden active:scale-95 transition-transform duration-75">
+<div class="text-lg font-black text-red-700 dark:text-red-600 font-sans font-bold uppercase tracking-tight">CRISIS RESPOND</div>
+<div class="flex items-center gap-md">
+<button onclick="window.location.href='/notifications'" class="text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button onclick="window.location.href='/settings'" class="text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+<button onclick="window.location.href='/report-incident'" class="bg-primary text-on-primary px-4 py-1.5 rounded-DEFAULT font-label-lg text-label-lg ml-2 hover:bg-primary-container hover:text-on-primary-container transition-colors">
+                SOS
+            </button>
+</div>
+</header>
+<!-- SideNavBar (Web) -->
+<nav class="bg-slate-50 dark:bg-slate-900 h-screen w-64 fixed left-0 top-0 z-40 border-r-2 border-slate-200 dark:border-slate-800 flex flex-col h-full py-6 hidden md:flex">
+<div class="px-6 mb-8">
+<div class="text-xl font-black text-red-700 mb-8 font-sans text-sm font-bold uppercase">COMMAND CENTER</div>
+<div onclick="window.location.href='/settings'" class="flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-on-surface-variant">person</span>
+</div>
+<div>
+<div class="font-title-md text-title-md text-on-surface font-semibold">User Profile</div>
+<div class="font-body-md text-body-md text-on-surface-variant text-sm">On-Duty Manager</div>
+</div>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto flex flex-col gap-1">
+<!-- Active Tab -->
+<a class="bg-red-700 text-white font-bold px-4 py-3 flex items-center gap-3 border-l-4 border-black hover:bg-slate-200 dark:hover:bg-slate-800 active:translate-x-1 transition-all duration-200" href="/admin-dashboard">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">emergency</span>
+<span class="font-sans text-sm font-bold uppercase">Incident Command</span>
+</a>
+<!-- Inactive Tabs -->
+<a class="text-slate-600 dark:text-slate-400 px-4 py-3 flex items-center gap-3 hover:bg-slate-200 dark:hover:bg-slate-800 active:translate-x-1 transition-all duration-200" href="/staff-dashboard">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-sans text-sm font-bold uppercase">Staff Roster</span>
+</a>
+<a class="text-slate-600 dark:text-slate-400 px-4 py-3 flex items-center gap-3 hover:bg-slate-200 dark:hover:bg-slate-800 active:translate-x-1 transition-all duration-200" href="/live-map">
+<span class="material-symbols-outlined">floor</span>
+<span class="font-sans text-sm font-bold uppercase">Facility Map</span>
+</a>
+<a class="text-slate-600 dark:text-slate-400 px-4 py-3 flex items-center gap-3 hover:bg-slate-200 dark:hover:bg-slate-800 active:translate-x-1 transition-all duration-200" href="/system-health">
+<span class="material-symbols-outlined">settings_heart</span>
+<span class="font-sans text-sm font-bold uppercase">System Health</span>
+</a>
+<a class="text-slate-600 dark:text-slate-400 px-4 py-3 flex items-center gap-3 hover:bg-slate-200 dark:hover:bg-slate-800 active:translate-x-1 transition-all duration-200" href="/settings">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-sans text-sm font-bold uppercase">Settings</span>
+</a>
+</div>
+<div class="px-4 mt-auto">
+<button onclick="window.location.href='/report-incident'" class="w-full bg-primary text-on-primary py-3 rounded-DEFAULT font-label-lg text-label-lg font-bold flex items-center justify-center gap-2 hover:bg-primary-container hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined">add_alert</span>
+                NEW INCIDENT
+            </button>
+</div>
+</nav>
+<!-- BottomNavBar (Mobile) -->
+<nav class="bg-white dark:bg-slate-950 fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 pb-safe border-t border-slate-200 dark:border-slate-800 md:hidden">
+<a class="flex flex-col items-center justify-center bg-red-700 dark:bg-red-600 text-white rounded-none h-full w-full px-2 hover:bg-slate-100 dark:hover:bg-slate-900 active:opacity-80 transition-opacity duration-150" href="/admin-dashboard">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-[10px] font-black uppercase tracking-widest mt-1">Status</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 w-full px-2 hover:bg-slate-100 dark:hover:bg-slate-900 active:opacity-80 transition-opacity duration-150" href="/live-map">
+<span class="material-symbols-outlined">map</span>
+<span class="text-[10px] font-black uppercase tracking-widest mt-1">Map</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 w-full px-2 hover:bg-slate-100 dark:hover:bg-slate-900 active:opacity-80 transition-opacity duration-150" href="/emergency-chat">
+<span class="material-symbols-outlined">forum</span>
+<span class="text-[10px] font-black uppercase tracking-widest mt-1">Comms</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 w-full px-2 hover:bg-slate-100 dark:hover:bg-slate-900 active:opacity-80 transition-opacity duration-150" href="/incident-history">
+<span class="material-symbols-outlined">history</span>
+<span class="text-[10px] font-black uppercase tracking-widest mt-1">History</span>
+</a>
+</nav>
+<!-- Main Content Canvas -->
+<main class="pt-20 pb-24 px-4 md:pt-8 md:px-8 md:pb-8 md:ml-64 max-w-7xl mx-auto flex flex-col gap-margin">
+<!-- Header Section -->
+<div class="flex justify-between items-end">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-background">Operational Status</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-1">Shift 3 - Alpha Team Active</p>
+</div>
+<div class="hidden md:flex gap-4">
+<div class="bg-surface-container py-2 px-4 rounded-lg border border-outline-variant flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-green-500"></div>
+<span class="font-label-lg text-label-lg">SYSTEM NOMINAL</span>
+</div>
+</div>
+</div>
+<!-- Incoming Incident Alert (High Priority) -->
+<section class="bg-surface-container-lowest border-2 border-primary rounded-xl overflow-hidden shadow-sm relative">
+<!-- Pulsing Indicator -->
+<div class="absolute top-0 left-0 w-1 h-full bg-primary animate-pulse"></div>
+<div class="p-6 md:p-8 flex flex-col md:flex-row gap-6 items-start md:items-center">
+<div class="bg-error-container text-on-error-container p-4 rounded-full flex-shrink-0">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-2">
+<span class="bg-primary text-on-primary px-2 py-0.5 rounded font-label-md text-label-md tracking-wider">PRIORITY 1</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Just now</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-background mb-1 uppercase">Medical Emergency</h2>
+<div class="flex items-center gap-2 text-on-surface-variant font-title-md text-title-md">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                        Sector 4 - Main Lobby Concourse
+                    </div>
+<p class="font-body-md text-body-md text-on-surface mt-3 max-w-2xl">
+                        Guest reported unresponsive near the south entrance. Security personnel requested immediately with AED.
+                    </p>
+</div>
+<div class="flex flex-row md:flex-col gap-3 w-full md:w-auto mt-4 md:mt-0" id="action-buttons-container">
+<button id="btn-accept" onclick="acceptIncident()" class="flex-1 md:flex-none bg-primary text-on-primary h-14 px-8 rounded-lg font-label-lg text-label-lg uppercase tracking-wide hover:bg-primary-container hover:text-on-primary-container transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">check_circle</span>
+                        Accept
+                    </button>
+<button id="btn-decline" onclick="declineIncident()" class="flex-1 md:flex-none border-2 border-outline text-on-surface h-14 px-8 rounded-lg font-label-lg text-label-lg uppercase tracking-wide hover:bg-surface-container-high transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">cancel</span>
+                        Decline
+                    </button>
+</div>
+</div>
+</section>
+<!-- Active Tasks & Status Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-margin">
+<!-- Assigned Tasks -->
+<div class="lg:col-span-2 bg-surface-container-lowest rounded-xl border border-outline-variant p-6">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-title-lg text-title-lg text-on-background">Assigned Tasks</h3>
+<span class="bg-surface-container-high text-on-surface-variant px-3 py-1 rounded-full font-label-md text-label-md">3 PENDING</span>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Task Item 1 -->
+<label class="flex items-center gap-4 p-4 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer border border-transparent hover:border-outline-variant task-item">
+<input onchange="toggleTask(this)" class="w-6 h-6 rounded border-outline text-primary focus:ring-primary focus:ring-offset-surface-container-low bg-transparent" type="checkbox"/>
+<div class="flex-1">
+<div class="task-title font-title-md text-title-md text-on-surface font-semibold">Secure perimeter doors (Sector 4)</div>
+<div class="task-desc font-body-md text-body-md text-on-surface-variant">Lock down doors A through D to prevent unauthorized entry.</div>
+</div>
+</label>
+<!-- Task Item 2 -->
+<label class="flex items-center gap-4 p-4 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer border border-transparent hover:border-outline-variant task-item">
+<input onchange="toggleTask(this)" class="w-6 h-6 rounded border-outline text-primary focus:ring-primary focus:ring-offset-surface-container-low bg-transparent" type="checkbox"/>
+<div class="flex-1">
+<div class="task-title font-title-md text-title-md text-on-surface font-semibold">Deploy AED kit to scene</div>
+<div class="task-desc font-body-md text-body-md text-on-surface-variant">Retrieve unit from security desk B.</div>
+</div>
+</label>
+<!-- Task Item 3 (Completed) -->
+<label class="flex items-center gap-4 p-4 rounded-lg bg-surface-container-lowest opacity-60 border border-outline-variant">
+<input checked="" class="w-6 h-6 rounded border-outline text-primary bg-primary bg-opacity-20" disabled="" type="checkbox"/>
+<div class="flex-1">
+<div class="font-title-md text-title-md text-on-surface line-through">Acknowledge shift briefing</div>
+<div class="font-body-md text-body-md text-on-surface-variant">Completed at 06:00 AM</div>
+</div>
+</label>
+</div>
+</div>
+<!-- Current Action / Status Toggle -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 flex flex-col">
+<h3 class="font-title-lg text-title-lg text-on-background mb-6">Status Update</h3>
+<div class="flex-1 flex flex-col justify-center gap-4">
+<p class="font-body-md text-body-md text-on-surface-variant mb-2 text-center">Update your status for the active incident response.</p>
+<button id="btn-on-the-way" onclick="statusOnTheWay()" class="w-full h-16 bg-secondary text-on-secondary rounded-lg font-label-lg text-label-lg uppercase tracking-wide hover:bg-secondary-container hover:text-on-secondary-container transition-colors flex items-center justify-center gap-3 shadow-sm border border-secondary shadow-md">
+<span class="material-symbols-outlined text-2xl">directions_run</span>
+                        ON THE WAY
+                    </button>
+<div class="relative flex items-center py-2">
+<div class="flex-grow border-t border-outline-variant"></div>
+<span class="flex-shrink-0 mx-4 text-on-surface-variant font-label-md text-label-md">OR</span>
+<div class="flex-grow border-t border-outline-variant"></div>
+</div>
+<button id="btn-resolved" onclick="statusResolved()" class="w-full h-16 bg-surface-container text-on-surface rounded-lg font-label-lg text-label-lg uppercase tracking-wide hover:bg-surface-container-high transition-colors flex items-center justify-center gap-3 border border-outline-variant">
+<span class="material-symbols-outlined text-2xl">task_alt</span>
+                        RESOLVED
+                    </button>
+</div>
+</div>
+</div>
+<script>
+    // Button Interactions
+    function acceptIncident() {
+        const acceptBtn = document.getElementById('btn-accept');
+        const declineBtn = document.getElementById('btn-decline');
+        
+        acceptBtn.innerHTML = '<span class="material-symbols-outlined">check_circle</span> ACCEPTED';
+        acceptBtn.classList.add('bg-green-600', 'hover:bg-green-700');
+        acceptBtn.classList.remove('bg-primary', 'hover:bg-primary-container');
+        
+        declineBtn.classList.add('hidden');
+    }
+
+    function declineIncident() {
+        const acceptBtn = document.getElementById('btn-accept');
+        const declineBtn = document.getElementById('btn-decline');
+        
+        declineBtn.innerHTML = '<span class="material-symbols-outlined">cancel</span> DECLINED';
+        declineBtn.classList.add('bg-surface-variant', 'text-on-surface-variant', 'cursor-not-allowed');
+        declineBtn.classList.remove('hover:bg-surface-container-high', 'text-on-surface');
+        
+        acceptBtn.classList.add('opacity-50', 'pointer-events-none');
+    }
+
+    function statusOnTheWay() {
+        const btn = document.getElementById('btn-on-the-way');
+        btn.innerHTML = '<span class="material-symbols-outlined text-2xl">directions_run</span> EN ROUTE';
+        btn.classList.add('bg-green-600', 'text-white', 'border-green-600');
+        btn.classList.remove('bg-secondary', 'text-on-secondary', 'border-secondary');
+        
+        // Reset the other button
+        const resolvedBtn = document.getElementById('btn-resolved');
+        resolvedBtn.innerHTML = '<span class="material-symbols-outlined text-2xl">task_alt</span> RESOLVED';
+        resolvedBtn.className = "w-full h-16 bg-surface-container text-on-surface rounded-lg font-label-lg text-label-lg uppercase tracking-wide hover:bg-surface-container-high transition-colors flex items-center justify-center gap-3 border border-outline-variant";
+    }
+
+    function statusResolved() {
+        const btn = document.getElementById('btn-resolved');
+        btn.innerHTML = '<span class="material-symbols-outlined text-2xl">task_alt</span> INCIDENT RESOLVED';
+        btn.classList.add('bg-green-600', 'text-white', 'border-green-600');
+        btn.classList.remove('bg-surface-container', 'text-on-surface');
+        
+        // Disable the "on the way" button
+        const onTheWayBtn = document.getElementById('btn-on-the-way');
+        onTheWayBtn.classList.add('opacity-50', 'pointer-events-none');
+        onTheWayBtn.innerHTML = '<span class="material-symbols-outlined text-2xl">directions_run</span> ON THE WAY';
+        onTheWayBtn.className = "w-full h-16 bg-surface-container text-on-surface rounded-lg font-label-lg text-label-lg uppercase tracking-wide opacity-50 pointer-events-none flex items-center justify-center gap-3 shadow-sm border border-outline-variant shadow-md";
+    }
+
+    function toggleTask(checkbox) {
+        const taskItem = checkbox.closest('.task-item');
+        const title = taskItem.querySelector('.task-title');
+        const desc = taskItem.querySelector('.task-desc');
+        
+        if (checkbox.checked) {
+            taskItem.classList.add('opacity-50');
+            title.classList.add('line-through');
+            desc.classList.add('line-through');
+        } else {
+            taskItem.classList.remove('opacity-50');
+            title.classList.remove('line-through');
+            desc.classList.remove('line-through');
+        }
+    }
+</script>
+</body></html>

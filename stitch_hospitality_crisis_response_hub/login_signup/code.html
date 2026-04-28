@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Crisis Respond - Authentication</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#1b1c1c",
+                        "surface-dim": "#dcd9d9",
+                        "inverse-primary": "#ffb3ac",
+                        "surface-bright": "#fcf9f8",
+                        "tertiary-container": "#8f6a00",
+                        "surface-container-low": "#f6f3f2",
+                        "outline-variant": "#e4beba",
+                        "secondary-fixed-dim": "#a5c8ff",
+                        "surface-container-highest": "#e5e2e1",
+                        "surface-container-high": "#eae7e7",
+                        "on-tertiary-fixed-variant": "#5c4300",
+                        "surface-variant": "#e5e2e1",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#f8bd2a",
+                        "surface-tint": "#ba1a20",
+                        "secondary": "#005faf",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#715300",
+                        "surface": "#fcf9f8",
+                        "on-secondary-fixed-variant": "#004786",
+                        "on-primary-fixed-variant": "#930010",
+                        "on-secondary-fixed": "#001c3a",
+                        "outline": "#8f6f6c",
+                        "on-secondary-container": "#003567",
+                        "on-primary": "#ffffff",
+                        "background": "#fcf9f8",
+                        "on-primary-fixed": "#410003",
+                        "primary-fixed": "#ffdad6",
+                        "on-tertiary-container": "#fff3e3",
+                        "on-primary-container": "#fff2f0",
+                        "inverse-on-surface": "#f3f0ef",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "secondary-fixed": "#d4e3ff",
+                        "primary": "#af101a",
+                        "primary-fixed-dim": "#ffb3ac",
+                        "on-tertiary-fixed": "#261a00",
+                        "inverse-surface": "#303030",
+                        "secondary-container": "#54a0fe",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#ffdfa0",
+                        "primary-container": "#d32f2f",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#f0eded",
+                        "on-surface": "#1b1c1c",
+                        "on-surface-variant": "#5b403d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin": "24px",
+                        "lg": "24px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "gutter": "16px",
+                        "md": "16px",
+                        "base": "8px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Outfit", "sans-serif"],
+                        "headline-md": ["Outfit", "sans-serif"],
+                        "label-lg": ["Plus Jakarta Sans", "sans-serif"],
+                        "title-lg": ["Outfit", "sans-serif"],
+                        "body-md": ["Plus Jakarta Sans", "sans-serif"],
+                        "label-md": ["Plus Jakarta Sans", "sans-serif"],
+                        "title-md": ["Outfit", "sans-serif"],
+                        "body-lg": ["Plus Jakarta Sans", "sans-serif"],
+                        "display-lg": ["Outfit", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "headline-md": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "700" }],
+                        "title-lg": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.25px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "700" }],
+                        "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0.15px", "fontWeight": "500" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0.5px", "fontWeight": "400" }],
+                        "display-lg": ["57px", { "lineHeight": "64px", "letterSpacing": "-0.25px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Firebase Integration -->
+    <script type="module" src="/firebase-init.js"></script>
+</head>
+<body class="bg-background text-on-background min-h-screen flex antialiased">
+<!-- Left Panel: Graphic & Branding (Hidden on Mobile) -->
+<div class="hidden lg:flex lg:w-1/2 relative bg-surface-variant flex-col justify-end overflow-hidden">
+<div class="absolute inset-0 bg-secondary-fixed-dim/20 mix-blend-multiply z-10"></div>
+<img alt="" class="absolute inset-0 w-full h-full object-cover mix-blend-overlay opacity-60" data-alt="high contrast dramatic shot of emergency response command center screens in a dark room with glowing data displays" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBI3k35bHVfIhEKUsWT8-wIFwZ5It_oihvm9sVQhfbrxUI3A7tYKGmcIU345tCQ8hTOWCth7Wld4Sa5jQtprXiKCspup9zpRq1sEt697s0crT9SCb61D_ufQyWwY8qNdHMVqnVXDEHjWQv3hju8KCGomExQgm9_7mORwx8bEqrZ3Nu7khk4W_SfrIDBuRinZQ8minM-qWvAwxUCK64pK9MbmEmbTZoMh6FBMJmDa5cvL6auKWV6ks8XzKDrJv0BHGMPQJwBXWmBWtaK"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-background/95 via-on-background/50 to-transparent z-10"></div>
+<div class="relative z-20 p-xl flex flex-col gap-md text-surface-container-lowest max-w-xl pb-32">
+<span class="material-symbols-outlined text-[64px] text-primary-fixed" style="font-variation-settings: 'FILL' 1;">security</span>
+<h1 class="text-display-lg font-display-lg text-surface-container-lowest leading-tight">Rapid crisis deployment protocol.</h1>
+<p class="text-title-lg font-title-lg text-surface-variant opacity-90 border-l-4 border-primary pl-md">
+                Secure access gateway to the operational command layer. All activities are monitored and logged for security compliance.
+            </p>
+</div>
+</div>
+<!-- Right Panel: Authentication Canvas -->
+<div class="flex-1 flex flex-col justify-center bg-surface py-xl px-margin sm:px-lg lg:px-xl relative">
+<div class="w-full max-w-sm mx-auto flex flex-col gap-lg">
+<!-- Mobile Brand Header -->
+<div class="flex items-center gap-sm mb-sm lg:hidden">
+<span class="material-symbols-outlined text-primary text-[28px]" style="font-variation-settings: 'FILL' 1;">emergency</span>
+<span class="text-title-lg font-title-lg text-primary uppercase tracking-tight font-black">CRISIS RESPOND</span>
+</div>
+<!-- Header -->
+<div>
+<h2 id="header-title" class="text-headline-md font-headline-md text-on-surface mb-xs tracking-tight">System Access</h2>
+<p id="header-subtitle" class="text-body-md font-body-md text-on-surface-variant">Enter your credentials to authenticate.</p>
+</div>
+<!-- Role Selector Toggle -->
+<div class="flex p-xs bg-surface-container rounded-lg border border-surface-container-high" id="role-tabs">
+<button onclick="selectRole('staff', this)" class="role-btn flex-1 py-sm px-md rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high text-label-md font-label-md transition-all text-center" type="button">Staff</button>
+<button onclick="selectRole('admin', this)" class="role-btn flex-1 py-sm px-md rounded bg-surface-container-lowest shadow-sm border border-outline-variant text-on-surface text-label-md font-label-md transition-all text-center" type="button">Admin</button>
+<button onclick="selectRole('guest', this)" class="role-btn flex-1 py-sm px-md rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high text-label-md font-label-md transition-all text-center" type="button">Guest</button>
+</div>
+<!-- Auth Form (Login) -->
+<form id="login-form" class="flex flex-col gap-md">
+<div class="flex flex-col gap-xs relative">
+<label class="text-label-md font-label-md text-on-surface" for="email">Official Email</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant">mail</span>
+<input class="w-full pl-10 pr-md py-sm h-12 rounded border-2 border-surface-container-highest bg-surface-container-lowest text-on-surface text-body-md font-body-md focus:outline-none focus:border-primary focus:ring-0 transition-colors placeholder:text-on-surface-variant/50" id="email" placeholder="badge.number@agency.gov" type="email"/>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<div class="flex justify-between items-center">
+<label class="text-label-md font-label-md text-on-surface" for="password">Secure Password</label>
+<a class="text-label-md font-label-md text-primary hover:text-on-primary-fixed-variant transition-colors" href="#">Recover?</a>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant">key</span>
+<input class="w-full pl-10 pr-md py-sm h-12 rounded border-2 border-surface-container-highest bg-surface-container-lowest text-on-surface text-body-md font-body-md focus:outline-none focus:border-primary focus:ring-0 transition-colors placeholder:text-on-surface-variant/50" id="password" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<div id="login-error" class="hidden mt-2 p-3 rounded bg-error-container text-on-error-container text-body-md font-body-md flex items-center gap-2">
+    <span class="material-symbols-outlined text-[18px]">error</span>
+    <span id="login-error-msg">Please enter valid credentials.</span>
+</div>
+<button id="auth-btn" onclick="handleLogin()" class="mt-sm bg-primary hover:bg-on-primary-fixed-variant text-on-primary text-label-lg font-label-lg h-14 rounded flex items-center justify-center gap-sm transition-all active:scale-[0.98] uppercase tracking-widest shadow-sm" type="button">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">login</span>
+                    <span id="auth-btn-text">Authenticate</span>
+                </button>
+</form>
+
+<!-- Auth Form (Sign Up) -->
+<form id="signup-form" class="hidden flex flex-col gap-md">
+<div class="flex flex-col gap-xs relative">
+<label class="text-label-md font-label-md text-on-surface" for="signup-name">Full Name</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant">person</span>
+<input class="w-full pl-10 pr-md py-sm h-12 rounded border-2 border-surface-container-highest bg-surface-container-lowest text-on-surface text-body-md font-body-md focus:outline-none focus:border-primary focus:ring-0 transition-colors placeholder:text-on-surface-variant/50" id="signup-name" placeholder="John Doe" type="text"/>
+</div>
+</div>
+<div class="flex flex-col gap-xs relative">
+<label class="text-label-md font-label-md text-on-surface" for="signup-email">Official Email</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant">mail</span>
+<input class="w-full pl-10 pr-md py-sm h-12 rounded border-2 border-surface-container-highest bg-surface-container-lowest text-on-surface text-body-md font-body-md focus:outline-none focus:border-primary focus:ring-0 transition-colors placeholder:text-on-surface-variant/50" id="signup-email" placeholder="badge.number@agency.gov" type="email"/>
+</div>
+</div>
+<div class="flex flex-col gap-xs relative">
+<label class="text-label-md font-label-md text-on-surface" for="signup-password">Create Password</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant">key</span>
+<input class="w-full pl-10 pr-md py-sm h-12 rounded border-2 border-surface-container-highest bg-surface-container-lowest text-on-surface text-body-md font-body-md focus:outline-none focus:border-primary focus:ring-0 transition-colors placeholder:text-on-surface-variant/50" id="signup-password" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<div id="signup-error" class="hidden mt-2 p-3 rounded bg-error-container text-on-error-container text-body-md font-body-md flex items-center gap-2">
+    <span class="material-symbols-outlined text-[18px]">error</span>
+    <span id="signup-error-msg">Please fill all fields.</span>
+</div>
+<button id="signup-btn" onclick="handleSignup()" class="mt-sm bg-primary hover:bg-on-primary-fixed-variant text-on-primary text-label-lg font-label-lg h-14 rounded flex items-center justify-center gap-sm transition-all active:scale-[0.98] uppercase tracking-widest shadow-sm" type="button">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">how_to_reg</span>
+                    <span id="signup-btn-text">Create Account</span>
+                </button>
+</form>
+<!-- Divider -->
+<div class="relative flex items-center py-sm">
+<div class="flex-grow border-t border-surface-variant"></div>
+<span id="divider-text" class="flex-shrink-0 mx-md text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">New User?</span>
+<div class="flex-grow border-t border-surface-variant"></div>
+</div>
+<!-- Alternative Auth -->
+<div class="flex flex-col gap-sm">
+<button id="toggle-auth-btn" onclick="toggleAuthMode()" class="w-full flex items-center justify-center gap-sm h-12 rounded border-2 border-primary text-primary hover:bg-primary/10 text-label-lg font-label-lg transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+                    Create an Account
+                </button>
+</div>
+</div>
+</div>
+</div>
+<script>
+    let selectedRole = 'admin'; // Default role
+    let selectedDashboard = '/admin-dashboard';
+    let isLoginMode = true;
+
+    function selectRole(role, btnElement) {
+        selectedRole = role;
+        
+        // Map role to dashboard URL
+        if (role === 'staff') selectedDashboard = '/staff-dashboard';
+        else if (role === 'admin') selectedDashboard = '/admin-dashboard';
+        else if (role === 'guest') selectedDashboard = '/guest-dashboard';
+
+        // Reset all buttons
+        const buttons = document.querySelectorAll('.role-btn');
+        buttons.forEach(btn => {
+            btn.className = "role-btn flex-1 py-sm px-md rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high text-label-md font-label-md transition-all text-center";
+        });
+
+        // Highlight selected button
+        btnElement.className = "role-btn flex-1 py-sm px-md rounded bg-surface-container-lowest shadow-sm border border-outline-variant text-on-surface text-label-md font-label-md transition-all text-center";
+        
+        // Hide error message if role changes
+        document.getElementById('login-error').classList.add('hidden');
+    }
+
+    function handleLogin() {
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value.trim();
+        const errorDiv = document.getElementById('login-error');
+        const errorMsg = document.getElementById('login-error-msg');
+        const authBtn = document.getElementById('auth-btn');
+        const authBtnText = document.getElementById('auth-btn-text');
+
+        // Validation: Must have email and password
+        if (!email || !password) {
+            errorMsg.textContent = "Email and password are required.";
+            errorDiv.classList.remove('hidden');
+            return;
+        }
+
+        if (!email.includes('@')) {
+            errorMsg.textContent = "Please enter a valid email address.";
+            errorDiv.classList.remove('hidden');
+            return;
+        }
+
+        // Hide error
+        errorDiv.classList.add('hidden');
+
+        // Simulate Loading
+        authBtn.classList.add('opacity-80', 'cursor-not-allowed');
+        authBtnText.textContent = "Authenticating...";
+        
+        setTimeout(() => {
+            // Redirect to appropriate dashboard
+            window.location.href = selectedDashboard;
+        }, 800);
+    }
+
+    function toggleAuthMode() {
+        isLoginMode = !isLoginMode;
+        const loginForm = document.getElementById('login-form');
+        const signupForm = document.getElementById('signup-form');
+        const toggleBtn = document.getElementById('toggle-auth-btn');
+        const dividerText = document.getElementById('divider-text');
+        const headerTitle = document.getElementById('header-title');
+        const headerSubtitle = document.getElementById('header-subtitle');
+        const roleTabs = document.getElementById('role-tabs');
+
+        if (isLoginMode) {
+            loginForm.classList.remove('hidden');
+            signupForm.classList.add('hidden');
+            roleTabs.classList.remove('hidden');
+            toggleBtn.innerHTML = '<span class="material-symbols-outlined text-[20px]">person_add</span> Create an Account';
+            dividerText.textContent = 'New User?';
+            headerTitle.textContent = 'System Access';
+            headerSubtitle.textContent = 'Enter your credentials to authenticate.';
+        } else {
+            loginForm.classList.add('hidden');
+            signupForm.classList.remove('hidden');
+            roleTabs.classList.add('hidden');
+            toggleBtn.innerHTML = '<span class="material-symbols-outlined text-[20px]">login</span> Back to Login';
+            dividerText.textContent = 'Already have access?';
+            headerTitle.textContent = 'Request Access';
+            headerSubtitle.textContent = 'Register for operational command clearance.';
+        }
+    }
+
+    function handleSignup() {
+        const name = document.getElementById('signup-name').value.trim();
+        const email = document.getElementById('signup-email').value.trim();
+        const password = document.getElementById('signup-password').value.trim();
+        const errorDiv = document.getElementById('signup-error');
+        const errorMsg = document.getElementById('signup-error-msg');
+        const signupBtn = document.getElementById('signup-btn');
+        const signupBtnText = document.getElementById('signup-btn-text');
+
+        if (!name || !email || !password) {
+            errorMsg.textContent = "All fields are required.";
+            errorDiv.classList.remove('hidden');
+            return;
+        }
+
+        if (!email.includes('@')) {
+            errorMsg.textContent = "Please enter a valid email address.";
+            errorDiv.classList.remove('hidden');
+            return;
+        }
+
+        errorDiv.classList.add('hidden');
+
+        signupBtn.classList.add('opacity-80', 'cursor-not-allowed');
+        signupBtnText.textContent = "Creating Account...";
+        
+        setTimeout(() => {
+            // Reset button state
+            signupBtn.classList.remove('opacity-80', 'cursor-not-allowed');
+            signupBtnText.textContent = "Create Account";
+            
+            // Clear form
+            document.getElementById('signup-form').reset();
+            
+            // Switch back to login mode
+            toggleAuthMode();
+            
+            // Show success message on login screen
+            const loginErrorDiv = document.getElementById('login-error');
+            loginErrorDiv.className = "mt-2 p-3 rounded bg-secondary-container text-on-secondary-container text-body-md font-body-md flex items-center gap-2";
+            loginErrorDiv.innerHTML = '<span class="material-symbols-outlined text-[18px]">check_circle</span><span id="login-error-msg">Account created! Please log in.</span>';
+            loginErrorDiv.classList.remove('hidden');
+        }, 1500);
+    }
+</script>
+</body></html>

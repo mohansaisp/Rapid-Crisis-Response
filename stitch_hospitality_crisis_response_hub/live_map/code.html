@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Live Map - Crisis Respond</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#1b1c1c",
+                        "surface-dim": "#dcd9d9",
+                        "inverse-primary": "#ffb3ac",
+                        "surface-bright": "#fcf9f8",
+                        "tertiary-container": "#8f6a00",
+                        "surface-container-low": "#f6f3f2",
+                        "outline-variant": "#e4beba",
+                        "secondary-fixed-dim": "#a5c8ff",
+                        "surface-container-highest": "#e5e2e1",
+                        "surface-container-high": "#eae7e7",
+                        "on-tertiary-fixed-variant": "#5c4300",
+                        "surface-variant": "#e5e2e1",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#f8bd2a",
+                        "surface-tint": "#ba1a20",
+                        "secondary": "#005faf",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#715300",
+                        "surface": "#fcf9f8",
+                        "on-secondary-fixed-variant": "#004786",
+                        "on-primary-fixed-variant": "#930010",
+                        "on-secondary-fixed": "#001c3a",
+                        "outline": "#8f6f6c",
+                        "on-secondary-container": "#003567",
+                        "on-primary": "#ffffff",
+                        "background": "#fcf9f8",
+                        "on-primary-fixed": "#410003",
+                        "primary-fixed": "#ffdad6",
+                        "on-tertiary-container": "#fff3e3",
+                        "on-primary-container": "#fff2f0",
+                        "inverse-on-surface": "#f3f0ef",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "secondary-fixed": "#d4e3ff",
+                        "primary": "#af101a",
+                        "primary-fixed-dim": "#ffb3ac",
+                        "on-tertiary-fixed": "#261a00",
+                        "inverse-surface": "#303030",
+                        "secondary-container": "#54a0fe",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#ffdfa0",
+                        "primary-container": "#d32f2f",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#f0eded",
+                        "on-surface": "#1b1c1c",
+                        "on-surface-variant": "#5b403d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin": "24px",
+                        "lg": "24px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "gutter": "16px",
+                        "md": "16px",
+                        "base": "8px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Outfit", "sans-serif"],
+                        "headline-md": ["Outfit", "sans-serif"],
+                        "label-lg": ["Plus Jakarta Sans", "sans-serif"],
+                        "title-lg": ["Outfit", "sans-serif"],
+                        "body-md": ["Plus Jakarta Sans", "sans-serif"],
+                        "label-md": ["Plus Jakarta Sans", "sans-serif"],
+                        "title-md": ["Outfit", "sans-serif"],
+                        "body-lg": ["Plus Jakarta Sans", "sans-serif"],
+                        "display-lg": ["Outfit", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "headline-md": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "700"}],
+                        "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.25px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "700"}],
+                        "title-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0.15px", "fontWeight": "500"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0.5px", "fontWeight": "400"}],
+                        "display-lg": ["57px", {"lineHeight": "64px", "letterSpacing": "-0.25px", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+
+    <!-- Firebase Integration -->
+    <script type="module" src="/firebase-init.js"></script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col relative overflow-hidden">
+<!-- TopAppBar (Mobile & Web) -->
+<header class="fixed top-0 w-full z-50 bg-surface-container-lowest border-b-2 border-surface-container-highest flex justify-between items-center h-14 px-4 w-full">
+<div class="flex items-center gap-4">
+<!-- Mobile Menu Toggle (hidden on md+) -->
+<button class="md:hidden text-on-surface p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<button onclick="window.location.href='/admin-dashboard'" class="text-on-surface p-2 hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div class="text-lg font-black text-primary font-headline-md tracking-tight uppercase">CRISIS RESPOND</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex gap-2">
+<button onclick="window.location.href='/notifications'" class="text-on-surface-variant hover:bg-surface-container p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button onclick="window.location.href='/settings'" class="text-on-surface-variant hover:bg-surface-container p-2 rounded-full transition-colors hidden md:block">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+<button onclick="window.location.href='/report-incident'" class="bg-primary text-on-primary font-label-lg px-4 py-2 rounded-DEFAULT active:scale-95 transition-transform duration-75 uppercase tracking-wide">
+                SOS
+            </button>
+</div>
+</header>
+<div class="flex flex-1 pt-14 h-screen">
+<!-- SideNavBar (Web Only) -->
+<nav class="hidden md:flex flex-col h-full w-64 bg-surface-container-lowest border-r-2 border-surface-container-highest py-6 flex-shrink-0 z-40">
+<div onclick="window.location.href='/settings'" class="px-6 mb-8 cursor-pointer hover:opacity-80 transition-opacity">
+<div class="font-headline-md text-primary font-black uppercase tracking-tight mb-1">COMMAND CENTER</div>
+<div class="font-body-md text-on-surface-variant">On-Duty Manager</div>
+</div>
+<div class="px-4 mb-6">
+<button onclick="window.location.href='/report-incident'" class="w-full bg-secondary text-on-secondary font-label-lg py-3 rounded-lg flex items-center justify-center gap-2 hover:bg-on-secondary-container transition-colors uppercase">
+<span class="material-symbols-outlined">add</span>
+                    NEW INCIDENT
+                </button>
+</div>
+<div class="flex flex-col gap-1 px-2 flex-1">
+<a class="text-on-surface-variant px-4 py-3 flex items-center gap-3 hover:bg-surface-container rounded-lg transition-colors font-label-lg uppercase" href="/admin-dashboard">
+<span class="material-symbols-outlined" data-icon="emergency">emergency</span>
+                    Incident Command
+                </a>
+<a class="text-on-surface-variant px-4 py-3 flex items-center gap-3 hover:bg-surface-container rounded-lg transition-colors font-label-lg uppercase" href="/staff-dashboard">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+                    Staff Roster
+                </a>
+<a class="bg-primary text-on-primary px-4 py-3 flex items-center gap-3 rounded-lg border-l-4 border-on-background font-label-lg uppercase" href="/live-map">
+<span class="material-symbols-outlined" data-icon="floorplan">floor</span>
+                    Facility Map
+                </a>
+<a class="text-on-surface-variant px-4 py-3 flex items-center gap-3 hover:bg-surface-container rounded-lg transition-colors font-label-lg uppercase" href="/system-health">
+<span class="material-symbols-outlined" data-icon="settings_heart">settings_heart</span>
+                    System Health
+                </a>
+</div>
+<div class="px-2 mt-auto">
+<a class="text-on-surface-variant px-4 py-3 flex items-center gap-3 hover:bg-surface-container rounded-lg transition-colors font-label-lg uppercase" href="/settings">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                    Settings
+                </a>
+</div>
+</nav>
+<!-- Main Content Area (Map Canvas) -->
+<main class="flex-1 relative bg-surface-variant overflow-hidden">
+<!-- Simulated Map Background -->
+<div class="absolute inset-0 bg-cover bg-center" data-alt="high-contrast stylized digital map interface showing city streets, building footprints, and infrastructure lines in muted grey and blue tones, functional command center style" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAbNEgNX2z0soVWxK0oHY9CyTmTBLPqu8tNimncujIqnJ8N1GJmABAuFa7lGFpIOoHids1nln0uWGgseaXeyrrEvK3-LHKoPPIGkegmmqejIKhmekcBWQzQUKPWoQxFscQL5rWPQz0rKjNQRk5v6236fyWbrbxQewcJ2mphWZcVJQ1nMZelUe9bj0CDP-EOzsa_NR1q2XI9OYEliHhK29DSGS2KzL3rvVHiLZR8iC82TzUycffmdUKMAi5pWW7-Y3XoY29_iYQZMbIk');">
+<!-- Map Overlay to mute it slightly -->
+<div class="absolute inset-0 bg-surface-container-lowest/40 mix-blend-overlay"></div>
+</div>
+<!-- Map Controls -->
+<div class="absolute top-4 right-4 flex flex-col gap-2 z-10">
+<button class="bg-surface-container-lowest text-on-surface p-3 rounded-lg shadow-sm border border-surface-container-highest hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">layers</span>
+</button>
+<div class="flex flex-col bg-surface-container-lowest rounded-lg border border-surface-container-highest shadow-sm overflow-hidden">
+<button class="text-on-surface p-3 hover:bg-surface-container transition-colors border-b border-surface-container-highest">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="text-on-surface p-3 hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">remove</span>
+</button>
+</div>
+<button class="bg-surface-container-lowest text-on-surface p-3 rounded-lg shadow-sm border border-surface-container-highest hover:bg-surface-container transition-colors mt-2">
+<span class="material-symbols-outlined">my_location</span>
+</button>
+</div>
+<!-- Map Markers -->
+<!-- Critical Incident Marker (Selected) -->
+<div class="absolute top-1/3 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center">
+<div class="bg-primary text-on-primary px-3 py-1 rounded-full font-label-md uppercase tracking-wider mb-1 shadow-sm border-2 border-on-background animate-pulse">
+                    ACTIVE FIRE
+                </div>
+<div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center border-4 border-surface-container-lowest shadow-lg relative cursor-pointer">
+<span class="material-symbols-outlined text-on-primary">local_fire_department</span>
+<div class="absolute -inset-2 border-2 border-primary rounded-full animate-ping opacity-75"></div>
+</div>
+</div>
+<!-- Warning Marker -->
+<div class="absolute top-1/4 left-1/4 z-10 flex flex-col items-center">
+<div class="w-10 h-10 bg-tertiary text-on-tertiary rounded-full flex items-center justify-center border-2 border-surface-container-lowest shadow-md cursor-pointer hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">warning</span>
+</div>
+</div>
+<!-- Staff Markers -->
+<div class="absolute top-1/2 left-1/3 z-10 flex flex-col items-center">
+<div class="w-8 h-8 bg-secondary text-on-secondary rounded-full flex items-center justify-center border-2 border-surface-container-lowest shadow-md cursor-pointer hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-sm">person</span>
+</div>
+<div class="bg-surface-container-lowest text-on-surface px-2 py-0.5 mt-1 rounded font-label-md text-[10px] shadow-sm border border-surface-container-highest">
+                    Unit 4
+                </div>
+</div>
+<div class="absolute bottom-1/3 right-1/4 z-10 flex flex-col items-center">
+<div class="w-8 h-8 bg-secondary text-on-secondary rounded-full flex items-center justify-center border-2 border-surface-container-lowest shadow-md cursor-pointer hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-sm">person</span>
+</div>
+<div class="bg-surface-container-lowest text-on-surface px-2 py-0.5 mt-1 rounded font-label-md text-[10px] shadow-sm border border-surface-container-highest">
+                    Unit 7
+                </div>
+</div>
+<!-- Incident Details Bottom Drawer (Desktop: absolute bottom, Mobile: absolute bottom above nav) -->
+<div class="absolute bottom-0 left-0 w-full md:w-[400px] md:left-4 md:bottom-4 z-30 bg-surface-container-lowest border-t-4 border-primary md:border-2 md:rounded-xl shadow-xl flex flex-col max-h-[512px] transition-transform pb-16 md:pb-0">
+<!-- Drawer Handle (Mobile) -->
+<div class="w-full flex justify-center py-2 md:hidden">
+<div class="w-12 h-1.5 bg-surface-container-highest rounded-full"></div>
+</div>
+<div class="p-4 border-b border-surface-container-highest flex justify-between items-start bg-primary-fixed/20">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="bg-primary text-on-primary px-2 py-0.5 rounded font-label-md uppercase tracking-wider text-[10px]">CRITICAL</span>
+<span class="font-label-md text-on-surface-variant">ID: INC-8492</span>
+</div>
+<h2 class="font-title-lg text-on-surface font-bold uppercase">Sector B Fire</h2>
+<p class="font-body-md text-on-surface-variant mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">schedule</span> 14 mins ago
+                        </p>
+</div>
+<button onclick="closeIncidentDrawer()" class="text-on-surface-variant hover:bg-surface-container p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="p-4 overflow-y-auto flex-1">
+<div class="grid grid-cols-2 gap-4 mb-6">
+<div class="bg-surface-container-low p-3 rounded-lg border border-surface-container-highest">
+<div class="font-label-md text-on-surface-variant mb-1 uppercase">Location</div>
+<div class="font-title-md text-on-surface font-semibold">East Wing, Fl 3</div>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg border border-surface-container-highest">
+<div class="font-label-md text-on-surface-variant mb-1 uppercase">Assigned</div>
+<div class="font-title-md text-on-surface font-semibold">2 Units</div>
+</div>
+</div>
+<div class="mb-6">
+<div class="font-label-lg text-on-surface mb-2 uppercase border-b border-surface-container-highest pb-1">Response Protocol</div>
+<ul class="space-y-2 mt-3" id="protocol-list">
+<li class="flex items-start gap-3 opacity-50 cursor-pointer transition-opacity hover:opacity-100" onclick="toggleProtocol(this)">
+<span class="material-symbols-outlined text-secondary mt-0.5">check_circle</span>
+<div>
+<div class="font-label-md text-on-surface line-through">Evacuate Floor</div>
+<div class="font-body-md text-on-surface-variant text-sm">Completed at 14:02</div>
+</div>
+</li>
+<li class="flex items-start gap-3 cursor-pointer group" onclick="toggleProtocol(this)">
+<div class="protocol-icon w-6 h-6 rounded-full border-2 border-on-surface flex items-center justify-center mt-0.5 group-hover:border-primary transition-colors"></div>
+<div>
+<div class="protocol-text font-label-md text-on-surface group-hover:text-primary transition-colors">Secure Perimeter</div>
+<div class="protocol-status font-body-md text-on-surface-variant text-sm">Pending Unit 7 arrival</div>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="p-4 border-t border-surface-container-highest bg-surface-container-lowest grid grid-cols-2 gap-3">
+<button onclick="window.location.href='/incident-history'" class="bg-surface-container border border-outline text-on-surface font-label-lg py-3 rounded-lg uppercase hover:bg-surface-container-high transition-colors">
+                        UPDATE LOG
+                    </button>
+<button id="dispatch-btn" onclick="handleDispatch()" class="bg-primary text-on-primary font-label-lg py-3 rounded-lg uppercase hover:bg-primary-container transition-colors shadow-sm flex items-center justify-center gap-2">
+                        <span id="dispatch-text">DISPATCH</span>
+                    </button>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 pb-safe bg-surface-container-lowest border-t border-surface-container-highest">
+<a class="flex flex-col items-center justify-center text-on-surface-variant w-full px-2 hover:bg-surface-container transition-colors h-full" href="/admin-dashboard">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] font-black uppercase tracking-widest mt-1">Status</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary text-on-primary rounded-none h-full w-full px-2 active:opacity-80 transition-opacity duration-150" href="/live-map">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="text-[10px] font-black uppercase tracking-widest mt-1">Map</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant w-full px-2 hover:bg-surface-container transition-colors h-full" href="/emergency-chat">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span class="text-[10px] font-black uppercase tracking-widest mt-1">Comms</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant w-full px-2 hover:bg-surface-container transition-colors h-full" href="/incident-history">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="text-[10px] font-black uppercase tracking-widest mt-1">History</span>
+</a>
+</nav>
+<script>
+    function toggleProtocol(element) {
+        const iconContainer = element.querySelector('.protocol-icon') || element.querySelector('.material-symbols-outlined');
+        const text = element.querySelector('.protocol-text') || element.querySelector('.font-label-md');
+        const status = element.querySelector('.protocol-status') || element.querySelector('.font-body-md');
+        
+        if (element.classList.contains('opacity-50')) {
+            // Un-complete
+            element.classList.remove('opacity-50');
+            if (iconContainer.tagName === 'SPAN') {
+                const newIcon = document.createElement('div');
+                newIcon.className = 'protocol-icon w-6 h-6 rounded-full border-2 border-on-surface flex items-center justify-center mt-0.5';
+                iconContainer.replaceWith(newIcon);
+            }
+            text.classList.remove('line-through');
+            status.textContent = 'Pending action...';
+        } else {
+            // Complete
+            element.classList.add('opacity-50');
+            const newIcon = document.createElement('span');
+            newIcon.className = 'material-symbols-outlined text-secondary mt-0.5';
+            newIcon.textContent = 'check_circle';
+            iconContainer.replaceWith(newIcon);
+            text.classList.add('line-through');
+            const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            status.textContent = `Completed at ${now}`;
+        }
+    }
+
+    function handleDispatch() {
+        const btn = document.getElementById('dispatch-btn');
+        const text = document.getElementById('dispatch-text');
+        
+        btn.disabled = true;
+        btn.classList.add('opacity-50', 'cursor-not-allowed');
+        text.textContent = 'DISPATCHING...';
+        
+        setTimeout(() => {
+            alert('Emergency Units Dispatched to Sector B');
+            text.textContent = 'DISPATCHED';
+            btn.classList.replace('bg-primary', 'bg-green-600');
+        }, 1500);
+    }
+
+    function closeIncidentDrawer() {
+        const drawer = document.querySelector('.absolute.bottom-0.left-0.w-full.md\\:w-\\[400px\\]');
+        if (drawer) {
+            drawer.style.transform = 'translateY(110%)';
+            setTimeout(() => drawer.style.display = 'none', 300);
+        }
+    }
+</script>
+</body></html>

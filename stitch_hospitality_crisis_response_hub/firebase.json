@@ -1,0 +1,31 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "backend",
+      ".venv",
+      "package.json",
+      "package-lock.json",
+      "server.js",
+      "connect_firebase.js"
+    ],
+    "rewrites": [
+      { "source": "/", "destination": "/splash_screen/code.html" },
+      { "source": "/login", "destination": "/login_signup/code.html" },
+      { "source": "/admin-dashboard", "destination": "/admin_dashboard/code.html" },
+      { "source": "/staff-dashboard", "destination": "/staff_dashboard/code.html" },
+      { "source": "/guest-dashboard", "destination": "/guest_dashboard/code.html" },
+      { "source": "/emergency-chat", "destination": "/emergency_chat/code.html" },
+      { "source": "/live-map", "destination": "/live_map/code.html" },
+      { "source": "/report-incident", "destination": "/report_incident/code.html" },
+      { "source": "/incident-history", "destination": "/incident_history/code.html" },
+      { "source": "/notifications", "destination": "/notifications/code.html" },
+      { "source": "/system-health", "destination": "/system_health/code.html" },
+      { "source": "/settings", "destination": "/settings/code.html" },
+      { "source": "/profile", "destination": "/settings/code.html" }
+    ]
+  }
+}

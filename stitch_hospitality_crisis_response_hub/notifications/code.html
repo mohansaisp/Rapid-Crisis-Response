@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Crisis Respond - Notifications</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-background": "#1b1c1c",
+                    "surface-dim": "#dcd9d9",
+                    "inverse-primary": "#ffb3ac",
+                    "surface-bright": "#fcf9f8",
+                    "tertiary-container": "#8f6a00",
+                    "surface-container-low": "#f6f3f2",
+                    "outline-variant": "#e4beba",
+                    "secondary-fixed-dim": "#a5c8ff",
+                    "surface-container-highest": "#e5e2e1",
+                    "surface-container-high": "#eae7e7",
+                    "on-tertiary-fixed-variant": "#5c4300",
+                    "surface-variant": "#e5e2e1",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed-dim": "#f8bd2a",
+                    "surface-tint": "#ba1a20",
+                    "secondary": "#005faf",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary": "#715300",
+                    "surface": "#fcf9f8",
+                    "on-secondary-fixed-variant": "#004786",
+                    "on-primary-fixed-variant": "#930010",
+                    "on-secondary-fixed": "#001c3a",
+                    "outline": "#8f6f6c",
+                    "on-secondary-container": "#003567",
+                    "on-primary": "#ffffff",
+                    "background": "#fcf9f8",
+                    "on-primary-fixed": "#410003",
+                    "primary-fixed": "#ffdad6",
+                    "on-tertiary-container": "#fff3e3",
+                    "on-primary-container": "#fff2f0",
+                    "inverse-on-surface": "#f3f0ef",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "secondary-fixed": "#d4e3ff",
+                    "primary": "#af101a",
+                    "primary-fixed-dim": "#ffb3ac",
+                    "on-tertiary-fixed": "#261a00",
+                    "inverse-surface": "#303030",
+                    "secondary-container": "#54a0fe",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed": "#ffdfa0",
+                    "primary-container": "#d32f2f",
+                    "error-container": "#ffdad6",
+                    "surface-container": "#f0eded",
+                    "on-surface": "#1b1c1c",
+                    "on-surface-variant": "#5b403d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin": "24px",
+                    "lg": "24px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "gutter": "16px",
+                    "md": "16px",
+                    "base": "8px",
+                    "xl": "32px"
+            },
+            "fontFamily": {
+                        "headline-lg": ["Outfit", "sans-serif"],
+                        "headline-md": ["Outfit", "sans-serif"],
+                        "label-lg": ["Plus Jakarta Sans", "sans-serif"],
+                        "title-lg": ["Outfit", "sans-serif"],
+                        "body-md": ["Plus Jakarta Sans", "sans-serif"],
+                        "label-md": ["Plus Jakarta Sans", "sans-serif"],
+                        "title-md": ["Outfit", "sans-serif"],
+                        "body-lg": ["Plus Jakarta Sans", "sans-serif"],
+                        "display-lg": ["Outfit", "sans-serif"]
+                    },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "headline-md": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "700"}],
+                    "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.25px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "700"}],
+                    "title-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0.15px", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0.5px", "fontWeight": "400"}],
+                    "display-lg": ["57px", {"lineHeight": "64px", "letterSpacing": "-0.25px", "fontWeight": "700"}]
+            }
+          }
+        }
+      }
+    </script>
+
+    <!-- Firebase Integration -->
+    <script type="module" src="/firebase-init.js"></script>
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white dark:bg-slate-950 border-b-2 border-slate-200 dark:border-slate-800 flex justify-between items-center h-14 px-4 shadow-sm">
+<div class="font-sans font-bold uppercase tracking-tight text-lg font-black text-red-700 dark:text-red-600 flex items-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shield</span>
+            CRISIS RESPOND
+        </div>
+<div class="flex items-center gap-4">
+<button onclick="window.location.href='/report-incident'" class="bg-primary text-white font-label-lg text-label-lg uppercase tracking-tight hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-transform duration-75 px-4 py-1.5 rounded-sm">
+                SOS
+            </button>
+<div class="flex gap-1">
+<button onclick="window.location.href='/notifications'" class="text-red-700 dark:text-red-500 font-black hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-transform duration-75 p-1.5 rounded-full relative">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">notifications</span>
+<span class="absolute top-1 right-1 w-2.5 h-2.5 bg-primary rounded-full border-2 border-white"></span>
+</button>
+<button onclick="window.location.href='/settings'" class="text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-transform duration-75 p-1.5 rounded-full">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- SideNavBar (Desktop) -->
+<nav class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 z-40 bg-slate-50 dark:bg-slate-900 border-r-2 border-slate-200 dark:border-slate-800 py-6 pt-20">
+<div class="px-4 mb-8">
+<div class="text-xl font-black text-red-700 mb-2">COMMAND CENTER</div>
+<div class="text-xs text-slate-500 font-bold uppercase tracking-wider mb-6">User Profile</div>
+<div onclick="window.location.href='/settings'" class="flex items-center gap-3 bg-surface-container-low p-2 rounded-lg border border-surface-variant cursor-pointer hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-4xl text-slate-400">account_circle</span>
+<div>
+<div class="font-label-md text-label-md text-slate-800">On-Duty Manager</div>
+<div class="font-body-md text-body-md text-xs text-slate-500">ID: 8492-A</div>
+</div>
+</div>
+</div>
+<button onclick="window.location.href='/report-incident'" class="mx-4 mb-6 bg-red-700 text-white font-sans text-sm font-bold uppercase py-3 rounded-lg shadow-sm active:scale-95 transition-transform">
+            NEW INCIDENT
+        </button>
+<div class="flex-1 flex flex-col gap-1 mt-2">
+<a class="text-slate-600 dark:text-slate-400 px-4 py-3 flex items-center gap-3 hover:bg-slate-200 dark:hover:bg-slate-800 font-sans text-sm font-bold uppercase active:translate-x-1 transition-all duration-200" href="/admin-dashboard">
+<span class="material-symbols-outlined">emergency</span> Incident Command
+            </a>
+<a class="text-slate-600 dark:text-slate-400 px-4 py-3 flex items-center gap-3 hover:bg-slate-200 dark:hover:bg-slate-800 font-sans text-sm font-bold uppercase active:translate-x-1 transition-all duration-200" href="/staff-dashboard">
+<span class="material-symbols-outlined">groups</span> Staff Roster
+            </a>
+<a class="text-slate-600 dark:text-slate-400 px-4 py-3 flex items-center gap-3 hover:bg-slate-200 dark:hover:bg-slate-800 font-sans text-sm font-bold uppercase active:translate-x-1 transition-all duration-200" href="/live-map">
+<span class="material-symbols-outlined">floor</span> Facility Map
+            </a>
+<!-- Active Nav Item -->
+<a class="text-slate-600 dark:text-slate-400 px-4 py-3 flex items-center gap-3 hover:bg-slate-200 dark:hover:bg-slate-800 font-sans text-sm font-bold uppercase active:translate-x-1 transition-all duration-200" href="/system-health">
+<span class="material-symbols-outlined">settings_heart</span> System Health
+            </a>
+<a class="text-slate-600 dark:text-slate-400 px-4 py-3 flex items-center gap-3 hover:bg-slate-200 dark:hover:bg-slate-800 font-sans text-sm font-bold uppercase active:translate-x-1 transition-all duration-200" href="/settings">
+<span class="material-symbols-outlined">settings</span> Settings
+            </a>
+</div>
+</nav>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 pb-safe bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800">
+<!-- Active Nav Item -->
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 w-full px-2 hover:bg-slate-100 dark:hover:bg-slate-900 active:opacity-80 transition-opacity duration-150" href="/admin-dashboard">
+<span class="material-symbols-outlined mb-1">dashboard</span>
+<span class="text-[10px] font-black uppercase tracking-widest">Status</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 w-full px-2 hover:bg-slate-100 dark:hover:bg-slate-900 active:opacity-80 transition-opacity duration-150" href="/live-map">
+<span class="material-symbols-outlined mb-1">map</span>
+<span class="text-[10px] font-black uppercase tracking-widest">Map</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 w-full px-2 hover:bg-slate-100 dark:hover:bg-slate-900 active:opacity-80 transition-opacity duration-150" href="/emergency-chat">
+<span class="material-symbols-outlined mb-1">forum</span>
+<span class="text-[10px] font-black uppercase tracking-widest">Comms</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 w-full px-2 hover:bg-slate-100 dark:hover:bg-slate-900 active:opacity-80 transition-opacity duration-150" href="/incident-history">
+<span class="material-symbols-outlined mb-1">history</span>
+<span class="text-[10px] font-black uppercase tracking-widest">History</span>
+</a>
+</nav>
+<!-- Main Content Canvas -->
+<main class="pt-[72px] pb-24 md:pb-8 md:pl-[280px] px-4 md:pr-8 min-h-screen bg-surface-container-lowest">
+<!-- Header Section -->
+<div class="mb-margin flex flex-col md:flex-row md:items-end justify-between gap-4 mt-6">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-2 tracking-tight">System Alerts</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">Real-time monitoring of active incidents and facility health across all sectors. Critical items require immediate managerial acknowledgment.</p>
+</div>
+<!-- Filters -->
+<div class="flex gap-2 overflow-x-auto pb-2 md:pb-0 hide-scrollbar">
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md uppercase tracking-wider border border-primary-container">
+                    All Active (12)
+                </button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md uppercase tracking-wider border border-surface-variant hover:bg-surface-container-high">
+                    Critical (2)
+                </button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md uppercase tracking-wider border border-surface-variant hover:bg-surface-container-high">
+                    Advisory (4)
+                </button>
+</div>
+</div>
+<!-- Notification Grid/List -->
+<div class="grid grid-cols-1 gap-md">
+<!-- Critical Alert Card -->
+<div class="group bg-surface rounded-lg border border-surface-variant p-4 md:p-6 flex flex-col sm:flex-row gap-4 relative overflow-hidden transition-all hover:bg-surface-container-lowest hover:shadow-md">
+<!-- Severity Bar -->
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-error"></div>
+<!-- Icon -->
+<div class="flex-shrink-0 flex items-start justify-center mt-1">
+<div class="w-12 h-12 rounded-full bg-error-container text-on-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+</div>
+<!-- Content -->
+<div class="flex-1 flex flex-col gap-2">
+<div class="flex flex-wrap items-start justify-between gap-2">
+<div class="flex items-center gap-3">
+<span class="bg-error text-on-error font-label-md text-[10px] uppercase tracking-widest px-2 py-1 rounded-sm font-bold">CRITICAL</span>
+<h3 class="font-title-md text-title-md text-on-surface font-bold">Unauthorized Access - Sector 4</h3>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant text-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">schedule</span> Just Now
+                        </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Multiple perimeter breach alarms triggered at South Gate entrance. Security detail Alpha dispatched. Lockdown protocol recommended for adjacent sectors.</p>
+<div class="mt-2 flex gap-3">
+<button onclick="alert('Notification Acknowledged')" class="bg-error text-on-error font-label-md text-label-md px-4 py-2 rounded-DEFAULT uppercase tracking-wider min-h-[48px] md:min-h-[40px] hover:bg-red-800">
+                            Acknowledge
+                        </button>
+<button class="bg-surface text-on-surface font-label-md text-label-md px-4 py-2 rounded-DEFAULT border border-outline uppercase tracking-wider min-h-[48px] md:min-h-[40px] hover:bg-surface-container">
+                            View Cameras
+                        </button>
+</div>
+</div>
+</div>
+<!-- Critical Alert Card 2 -->
+<div class="group bg-surface rounded-lg border border-surface-variant p-4 md:p-6 flex flex-col sm:flex-row gap-4 relative overflow-hidden transition-all hover:bg-surface-container-lowest hover:shadow-md">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-error"></div>
+<div class="flex-shrink-0 flex items-start justify-center mt-1">
+<div class="w-12 h-12 rounded-full bg-error-container text-on-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">detector_smoke</span>
+</div>
+</div>
+<div class="flex-1 flex flex-col gap-2">
+<div class="flex flex-wrap items-start justify-between gap-2">
+<div class="flex items-center gap-3">
+<span class="bg-error text-on-error font-label-md text-[10px] uppercase tracking-widest px-2 py-1 rounded-sm font-bold">CRITICAL</span>
+<h3 class="font-title-md text-title-md text-on-surface font-bold">Fire Suppression System Fault</h3>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant text-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">schedule</span> 4m ago
+                        </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Pressure drop detected in Main Tower sprinkler manifold. Maintenance crew responding. Manual override may be required.</p>
+<div class="mt-2 flex gap-3">
+<button class="bg-surface text-error font-label-md text-label-md px-4 py-2 rounded-DEFAULT border border-error uppercase tracking-wider min-h-[48px] md:min-h-[40px] hover:bg-error-container">
+                            Dispatch Team
+                        </button>
+</div>
+</div>
+</div>
+<!-- Advisory Card -->
+<div class="group bg-surface rounded-lg border border-surface-variant p-4 md:p-6 flex flex-col sm:flex-row gap-4 relative overflow-hidden transition-all hover:bg-surface-container-lowest hover:shadow-sm opacity-90">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-tertiary-fixed-dim"></div>
+<div class="flex-shrink-0 flex items-start justify-center mt-1">
+<div class="w-12 h-12 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">campaign</span>
+</div>
+</div>
+<div class="flex-1 flex flex-col gap-2">
+<div class="flex flex-wrap items-start justify-between gap-2">
+<div class="flex items-center gap-3">
+<span class="bg-tertiary text-on-tertiary font-label-md text-[10px] uppercase tracking-widest px-2 py-1 rounded-sm font-bold">ADVISORY</span>
+<h3 class="font-title-md text-title-md text-on-surface font-bold">Severe Weather Warning</h3>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant text-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">schedule</span> 18m ago
+                        </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">High winds expected within the hour. Secure all loose outdoor equipment and prepare for potential power fluctuations.</p>
+</div>
+</div>
+<!-- Info Card 1 -->
+<div class="group bg-surface rounded-lg border border-surface-variant p-4 md:p-6 flex flex-col sm:flex-row gap-4 relative overflow-hidden transition-all hover:bg-surface-container-lowest hover:shadow-sm opacity-80">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-secondary"></div>
+<div class="flex-shrink-0 flex items-start justify-center mt-1">
+<div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">update</span>
+</div>
+</div>
+<div class="flex-1 flex flex-col gap-2">
+<div class="flex flex-wrap items-start justify-between gap-2">
+<div class="flex items-center gap-3">
+<span class="bg-secondary text-on-secondary font-label-md text-[10px] uppercase tracking-widest px-2 py-1 rounded-sm font-bold">INFO</span>
+<h3 class="font-title-md text-title-md text-on-surface font-bold">System Maintenance Scheduled</h3>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant text-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">schedule</span> 2h ago
+                        </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Routine server maintenance will occur at 0300 hours. Expect minor latency in video feeds for approximately 15 minutes.</p>
+</div>
+</div>
+<!-- Info Card 2 -->
+<div class="group bg-surface rounded-lg border border-surface-variant p-4 md:p-6 flex flex-col sm:flex-row gap-4 relative overflow-hidden transition-all hover:bg-surface-container-lowest hover:shadow-sm opacity-80">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-secondary"></div>
+<div class="flex-shrink-0 flex items-start justify-center mt-1">
+<div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">group_add</span>
+</div>
+</div>
+<div class="flex-1 flex flex-col gap-2">
+<div class="flex flex-wrap items-start justify-between gap-2">
+<div class="flex items-center gap-3">
+<span class="bg-secondary text-on-secondary font-label-md text-[10px] uppercase tracking-widest px-2 py-1 rounded-sm font-bold">INFO</span>
+<h3 class="font-title-md text-title-md text-on-surface font-bold">Shift Change Complete</h3>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant text-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">schedule</span> 4h ago
+                        </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Night shift detail has fully checked in. All perimeter posts are manned according to schedule.</p>
+</div>
+</div>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Crisis Respond - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-background": "#1b1c1c",
+                        "surface-dim": "#dcd9d9",
+                        "inverse-primary": "#ffb3ac",
+                        "surface-bright": "#fcf9f8",
+                        "tertiary-container": "#8f6a00",
+                        "surface-container-low": "#f6f3f2",
+                        "outline-variant": "#e4beba",
+                        "secondary-fixed-dim": "#a5c8ff",
+                        "surface-container-highest": "#e5e2e1",
+                        "surface-container-high": "#eae7e7",
+                        "on-tertiary-fixed-variant": "#5c4300",
+                        "surface-variant": "#e5e2e1",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#f8bd2a",
+                        "surface-tint": "#ba1a20",
+                        "secondary": "#005faf",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#715300",
+                        "surface": "#fcf9f8",
+                        "on-secondary-fixed-variant": "#004786",
+                        "on-primary-fixed-variant": "#930010",
+                        "on-secondary-fixed": "#001c3a",
+                        "outline": "#8f6f6c",
+                        "on-secondary-container": "#003567",
+                        "on-primary": "#ffffff",
+                        "background": "#fcf9f8",
+                        "on-primary-fixed": "#410003",
+                        "primary-fixed": "#ffdad6",
+                        "on-tertiary-container": "#fff3e3",
+                        "on-primary-container": "#fff2f0",
+                        "inverse-on-surface": "#f3f0ef",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "secondary-fixed": "#d4e3ff",
+                        "primary": "#af101a",
+                        "primary-fixed-dim": "#ffb3ac",
+                        "on-tertiary-fixed": "#261a00",
+                        "inverse-surface": "#303030",
+                        "secondary-container": "#54a0fe",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#ffdfa0",
+                        "primary-container": "#d32f2f",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#f0eded",
+                        "on-surface": "#1b1c1c",
+                        "on-surface-variant": "#5b403d"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    spacing: {
+                        "margin": "24px",
+                        "lg": "24px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "gutter": "16px",
+                        "md": "16px",
+                        "base": "8px",
+                        "xl": "32px"
+                    },
+                    fontFamily: {
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "title-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    fontSize: {
+                        "headline-lg": ["32px", { lineHeight: "40px", fontWeight: "600" }],
+                        "headline-md": ["28px", { lineHeight: "36px", fontWeight: "600" }],
+                        "label-lg": ["14px", { lineHeight: "20px", letterSpacing: "0.1px", fontWeight: "700" }],
+                        "title-lg": ["22px", { lineHeight: "28px", fontWeight: "600" }],
+                        "body-md": ["14px", { lineHeight: "20px", letterSpacing: "0.25px", fontWeight: "400" }],
+                        "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.5px", fontWeight: "700" }],
+                        "title-md": ["16px", { lineHeight: "24px", letterSpacing: "0.15px", fontWeight: "500" }],
+                        "body-lg": ["16px", { lineHeight: "24px", letterSpacing: "0.5px", fontWeight: "400" }],
+                        "display-lg": ["57px", { lineHeight: "64px", letterSpacing: "-0.25px", fontWeight: "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+
+    <!-- Firebase Integration -->
+    <script type="module" src="/firebase-init.js"></script>
+</head>
+<body class="bg-background text-on-background antialiased overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="bg-white dark:bg-slate-950 fixed top-0 w-full z-50 border-b-2 border-slate-200 dark:border-slate-800 flex justify-between items-center h-14 px-4 w-full">
+<div class="flex items-center gap-4">
+<!-- Mobile Menu Trigger (Visual Only for Shell) -->
+<button class="md:hidden text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-transform duration-75 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<span class="text-lg font-black text-red-700 dark:text-red-600 font-sans uppercase tracking-tight">CRISIS RESPOND</span>
+</div>
+<div class="flex items-center gap-2">
+<button onclick="window.location.href='/notifications'" class="text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-transform duration-75 p-2 rounded-full flex items-center justify-center hidden sm:flex">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button onclick="window.location.href='/profile'" class="text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-transform duration-75 p-2 rounded-full flex items-center justify-center hidden sm:flex">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+<button onclick="window.location.href='/report-incident'" class="bg-primary text-on-primary font-label-lg px-4 py-2 rounded-DEFAULT active:scale-95 transition-transform duration-75 ml-2 font-bold uppercase tracking-tight shadow-sm hover:opacity-90">
+                SOS
+            </button>
+</div>
+</header>
+<!-- SideNavBar (Desktop) -->
+<aside class="hidden md:flex bg-slate-50 dark:bg-slate-900 border-r-2 border-slate-200 dark:border-slate-800 h-screen w-64 fixed left-0 top-0 z-40 flex flex-col h-full py-6 pt-20">
+<div onclick="window.location.href='/settings'" class="px-6 mb-8 flex flex-col gap-2 cursor-pointer hover:opacity-80 transition-opacity">
+<div class="w-12 h-12 bg-surface-variant rounded-full flex items-center justify-center mb-2 overflow-hidden border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant text-[32px]" data-icon="account_circle">account_circle</span>
+</div>
+<span class="font-title-md text-on-surface">COMMAND CENTER</span>
+<span class="font-body-md text-on-surface-variant">On-Duty Manager</span>
+</div>
+<nav class="flex-1 px-2 space-y-1">
+<!-- Active Tab -->
+<a class="bg-red-700 text-white font-bold px-4 py-3 flex items-center gap-3 border-l-4 border-black font-sans text-sm uppercase active:translate-x-1 transition-all duration-200" href="/guest-dashboard">
+<span class="material-symbols-outlined" data-icon="emergency" data-weight="fill" style="font-variation-settings: 'FILL' 1;">emergency</span>
+                Incident Command
+            </a>
+<!-- Inactive Tabs -->
+<a class="text-slate-600 dark:text-slate-400 px-4 py-3 flex items-center gap-3 hover:bg-slate-200 dark:hover:bg-slate-800 font-sans text-sm font-bold uppercase active:translate-x-1 transition-all duration-200" href="/staff-dashboard">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+                Staff Roster
+            </a>
+<a class="text-slate-600 dark:text-slate-400 px-4 py-3 flex items-center gap-3 hover:bg-slate-200 dark:hover:bg-slate-800 font-sans text-sm font-bold uppercase active:translate-x-1 transition-all duration-200" href="/live-map">
+<span class="material-symbols-outlined" data-icon="floorplan">floor</span>
+                Facility Map
+            </a>
+<a class="text-slate-600 dark:text-slate-400 px-4 py-3 flex items-center gap-3 hover:bg-slate-200 dark:hover:bg-slate-800 font-sans text-sm font-bold uppercase active:translate-x-1 transition-all duration-200" href="/system-health">
+<span class="material-symbols-outlined" data-icon="settings_heart">settings_heart</span>
+                System Health
+            </a>
+</nav>
+<div class="px-4 mt-auto">
+<a class="text-slate-600 dark:text-slate-400 px-4 py-3 flex items-center gap-3 hover:bg-slate-200 dark:hover:bg-slate-800 font-sans text-sm font-bold uppercase active:translate-x-1 transition-all duration-200" href="/settings">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                Settings
+            </a>
+<button onclick="window.location.href='/report-incident'" class="w-full mt-4 bg-secondary text-on-secondary font-label-lg py-4 rounded-DEFAULT uppercase tracking-widest font-bold shadow-sm hover:opacity-90 active:scale-95 transition-transform">
+                NEW INCIDENT
+            </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="pt-14 md:pl-64 pb-20 md:pb-0 min-h-screen bg-background flex flex-col">
+<div class="flex-1 w-full max-w-5xl mx-auto p-margin flex flex-col gap-margin">
+<!-- Context Header (Guest View focus) -->
+<div class="flex flex-col gap-xs mb-md">
+<h1 class="font-headline-lg text-on-background">Emergency Dashboard</h1>
+<p class="font-body-lg text-on-surface-variant">Immediate action tools and facility status for guests.</p>
+</div>
+<!-- Massive SOS Trigger Area -->
+<section class="bg-surface-container-low border border-outline-variant rounded-xl p-xl flex flex-col items-center justify-center text-center relative overflow-hidden min-h-[400px]">
+<!-- Subtle warning background pattern -->
+<div class="absolute inset-0 opacity-5" style="background-image: repeating-linear-gradient(45deg, #000 0, #000 10px, transparent 10px, transparent 20px);"></div>
+<div class="relative z-10 flex flex-col items-center gap-lg w-full max-w-sm">
+<button onclick="window.location.href='/report-incident'" class="w-64 h-64 sm:w-72 sm:h-72 bg-primary hover:bg-surface-tint text-on-primary rounded-full shadow-[0_0_0_12px_rgba(175,16,26,0.1),0_0_0_24px_rgba(175,16,26,0.05)] flex flex-col items-center justify-center transition-all active:scale-95 active:shadow-[0_0_0_4px_rgba(175,16,26,0.2)]">
+<span class="material-symbols-outlined text-[80px] mb-2" data-icon="sos" data-weight="fill" style="font-variation-settings: 'FILL' 1;">sos</span>
+<span class="font-display-lg uppercase tracking-tight text-on-primary">SOS</span>
+</button>
+<div class="flex flex-col gap-xs">
+<span class="font-title-lg text-on-surface font-bold">PRESS AND HOLD FOR 3 SECONDS</span>
+<span class="font-body-md text-on-surface-variant">Triggers immediate facility-wide alert and contacts authorities.</span>
+</div>
+</div>
+</section>
+<!-- Quick Access Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Report Incident Button -->
+<button onclick="window.location.href='/report-incident'" class="bg-secondary-container hover:bg-secondary-fixed text-on-secondary-container h-32 rounded-lg flex flex-col items-center justify-center gap-sm transition-colors active:scale-[0.98] border border-transparent hover:border-secondary">
+<span class="material-symbols-outlined text-[32px]" data-icon="report">report</span>
+<span class="font-title-md font-bold uppercase tracking-wide">Report Incident</span>
+</button>
+<!-- Emergency Chat Button -->
+<button onclick="window.location.href='/emergency-chat'" class="bg-surface hover:bg-surface-container-highest text-on-surface h-32 rounded-lg flex flex-col items-center justify-center gap-sm transition-colors active:scale-[0.98] border-2 border-outline">
+<span class="material-symbols-outlined text-[32px]" data-icon="forum">forum</span>
+<span class="font-title-md font-bold uppercase tracking-wide">Emergency Chat</span>
+<span class="font-label-md text-secondary mt-1">Live Desk Active</span>
+</button>
+</section>
+<!-- Active Alerts Feed -->
+<section class="flex flex-col gap-md mt-lg">
+<div class="flex justify-between items-end border-b border-outline-variant pb-2">
+<h2 class="font-title-lg text-on-background uppercase tracking-tight font-bold">Active Alerts</h2>
+<span class="font-label-md text-on-surface-variant bg-surface-container-highest px-3 py-1 rounded-full">2 Updates</span>
+</div>
+<div class="flex flex-col gap-sm">
+<!-- Critical Alert Card -->
+<div class="bg-surface-container-low border border-outline-variant border-l-[6px] border-l-error rounded-DEFAULT p-md flex flex-col sm:flex-row gap-md sm:items-center">
+<div class="bg-error-container text-on-error-container w-12 h-12 rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" data-icon="warning" data-weight="fill" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="flex-1 flex flex-col gap-1">
+<div class="flex flex-wrap items-center gap-2 mb-1">
+<span class="bg-error text-on-error font-label-md px-2 py-0.5 uppercase tracking-widest font-bold">CRITICAL</span>
+<span class="font-label-md text-on-surface-variant">10:42 AM</span>
+</div>
+<h3 class="font-title-md text-on-surface font-bold uppercase">Fire Alarm Triggered</h3>
+<p class="font-body-md text-on-surface-variant">Evacuate the East Wing immediately using stairwells. Do not use elevators.</p>
+</div>
+<button onclick="window.location.href='/live-map'" class="mt-2 sm:mt-0 px-4 py-2 bg-transparent text-secondary font-label-lg uppercase tracking-wide border border-secondary rounded-DEFAULT hover:bg-secondary-container hover:text-on-secondary-container transition-colors shrink-0">
+                            View Map
+                        </button>
+</div>
+<!-- Warning Alert Card -->
+<div class="bg-surface-container-low border border-outline-variant border-l-[6px] border-l-tertiary-fixed-dim rounded-DEFAULT p-md flex flex-col sm:flex-row gap-md sm:items-center">
+<div class="bg-tertiary-container text-on-tertiary-container w-12 h-12 rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" data-icon="storm" data-weight="fill" style="font-variation-settings: 'FILL' 1;">storm</span>
+</div>
+<div class="flex-1 flex flex-col gap-1">
+<div class="flex flex-wrap items-center gap-2 mb-1">
+<span class="bg-tertiary-fixed-dim text-on-tertiary-fixed-variant font-label-md px-2 py-0.5 uppercase tracking-widest font-bold">ADVISORY</span>
+<span class="font-label-md text-on-surface-variant">08:15 AM</span>
+</div>
+<h3 class="font-title-md text-on-surface font-bold uppercase">Severe Weather Watch</h3>
+<p class="font-body-md text-on-surface-variant">High winds expected. Please remain indoors and away from large windows.</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden bg-white dark:bg-slate-950 border-t-2 border-red-700 dark:border-red-600 fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 pb-safe">
+<!-- Active Tab -->
+<a class="flex flex-col items-center justify-center bg-red-700 dark:bg-red-600 text-white rounded-none h-full w-full px-2 active:opacity-80 transition-opacity duration-150" href="/guest-dashboard">
+<span class="material-symbols-outlined mb-1" data-icon="dashboard" data-weight="fill" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-[10px] font-black uppercase tracking-widest">Status</span>
+</a>
+<!-- Inactive Tabs -->
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 w-full px-2 hover:bg-slate-100 dark:hover:bg-slate-900 active:opacity-80 transition-opacity duration-150" href="/live-map">
+<span class="material-symbols-outlined mb-1" data-icon="map">map</span>
+<span class="text-[10px] font-black uppercase tracking-widest">Map</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 w-full px-2 hover:bg-slate-100 dark:hover:bg-slate-900 active:opacity-80 transition-opacity duration-150" href="/emergency-chat">
+<span class="material-symbols-outlined mb-1" data-icon="forum">forum</span>
+<span class="text-[10px] font-black uppercase tracking-widest">Comms</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 w-full px-2 hover:bg-slate-100 dark:hover:bg-slate-900 active:opacity-80 transition-opacity duration-150" href="/incident-history">
+<span class="material-symbols-outlined mb-1" data-icon="history">history</span>
+<span class="text-[10px] font-black uppercase tracking-widest">History</span>
+</a>
+</nav>
+</body></html>

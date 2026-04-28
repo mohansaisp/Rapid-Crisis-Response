@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>System Health - Crisis Respond</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1" rel="stylesheet"/>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        h1, h2, h3, .font-headline { font-family: 'Outfit', sans-serif; }
+        .glass-card { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); }
+        .status-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .7; transform: scale(1.1); } }
+    </style>
+
+    <!-- Firebase Integration -->
+    <script type="module" src="/firebase-init.js"></script>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen">
+    <nav class="bg-white border-b border-slate-200 h-16 flex items-center px-6 sticky top-0 z-50">
+        <button onclick="window.location.href='/admin-dashboard'" class="flex items-center gap-2 text-slate-500 hover:text-red-700 transition-colors font-bold uppercase text-xs tracking-widest">
+            <span class="material-symbols-outlined">arrow_back</span>
+            Dashboard
+        </button>
+        <div class="ml-auto flex items-center gap-4">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 bg-green-500 rounded-full status-pulse"></span>
+                <span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Global Status: Optimal</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto p-6 md:p-10">
+        <header class="mb-10">
+            <h1 class="text-5xl font-black text-slate-900 uppercase tracking-tighter mb-2">System <span class="text-red-700">Health</span></h1>
+            <p class="text-slate-500 font-medium">Real-time infrastructure monitoring and node status.</p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="p-3 bg-green-50 text-green-600 rounded-xl">
+                        <span class="material-symbols-outlined">database</span>
+                    </span>
+                    <span class="text-[10px] font-black text-green-600 bg-green-50 px-2 py-1 rounded">100% UPTIME</span>
+                </div>
+                <h3 class="text-slate-900 font-bold uppercase text-sm tracking-wide">Core Database</h3>
+                <p class="text-2xl font-black text-slate-900 mt-1">42ms <span class="text-xs font-medium text-slate-400 text-normal tracking-normal">LATENCY</span></p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="p-3 bg-red-50 text-red-600 rounded-xl">
+                        <span class="material-symbols-outlined">wifi_tethering</span>
+                    </span>
+                    <span class="text-[10px] font-black text-red-600 bg-red-50 px-2 py-1 rounded">HEAVY LOAD</span>
+                </div>
+                <h3 class="text-slate-900 font-bold uppercase text-sm tracking-wide">Comms Hub</h3>
+                <p class="text-2xl font-black text-slate-900 mt-1">8.2k <span class="text-xs font-medium text-slate-400 text-normal tracking-normal">REQ/SEC</span></p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="p-3 bg-blue-50 text-blue-600 rounded-xl">
+                        <span class="material-symbols-outlined">map</span>
+                    </span>
+                    <span class="text-[10px] font-black text-blue-600 bg-blue-50 px-2 py-1 rounded">SYNCED</span>
+                </div>
+                <h3 class="text-slate-900 font-bold uppercase text-sm tracking-wide">Map Sync</h3>
+                <p class="text-2xl font-black text-slate-900 mt-1">0.4s <span class="text-xs font-medium text-slate-400 text-normal tracking-normal">SYNC LAG</span></p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="p-6 border-b border-slate-100 flex justify-between items-center">
+                    <h2 class="font-bold uppercase text-sm tracking-widest text-slate-900">Service Status Matrix</h2>
+                    <span class="text-[10px] font-bold text-slate-400">UPDATED 2S AGO</span>
+                </div>
+                <div class="p-2">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                                <th class="p-4">Service</th>
+                                <th class="p-4">Region</th>
+                                <th class="p-4 text-right">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-sm font-medium">
+                            <tr class="border-t border-slate-50 hover:bg-slate-50 transition-colors">
+                                <td class="p-4 flex items-center gap-3">
+                                    <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                                    Authentication API
+                                </td>
+                                <td class="p-4 text-slate-500 uppercase text-xs">US-EAST-1</td>
+                                <td class="p-4 text-right text-green-600 font-bold uppercase text-[10px]">Healthy</td>
+                            </tr>
+                            <tr class="border-t border-slate-50 hover:bg-slate-50 transition-colors">
+                                <td class="p-4 flex items-center gap-3">
+                                    <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                                    SMS Gateway
+                                </td>
+                                <td class="p-4 text-slate-500 uppercase text-xs">GLOBAL</td>
+                                <td class="p-4 text-right text-green-600 font-bold uppercase text-[10px]">Healthy</td>
+                            </tr>
+                            <tr class="border-t border-slate-50 hover:bg-slate-50 transition-colors">
+                                <td class="p-4 flex items-center gap-3">
+                                    <span class="w-2 h-2 bg-amber-500 rounded-full"></span>
+                                    Backup Node
+                                </td>
+                                <td class="p-4 text-slate-500 uppercase text-xs">US-WEST-2</td>
+                                <td class="p-4 text-right text-amber-600 font-bold uppercase text-[10px]">Degraded</td>
+                            </tr>
+                            <tr class="border-t border-slate-50 hover:bg-slate-50 transition-colors">
+                                <td class="p-4 flex items-center gap-3">
+                                    <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                                    Static Assets
+                                    <span class="material-symbols-outlined text-xs text-slate-300">lock</span>
+                                </td>
+                                <td class="p-4 text-slate-500 uppercase text-xs">CDN</td>
+                                <td class="p-4 text-right text-green-600 font-bold uppercase text-[10px]">Healthy</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <div class="bg-slate-900 rounded-2xl p-6 text-white shadow-xl overflow-hidden relative group">
+                    <div class="absolute -right-10 -top-10 w-40 h-40 bg-red-600/20 rounded-full blur-3xl group-hover:bg-red-600/30 transition-all"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-3 mb-6">
+                            <span class="material-symbols-outlined text-red-500">terminal</span>
+                            <h2 class="font-bold uppercase text-xs tracking-widest text-slate-400">Recent Logs</h2>
+                        </div>
+                        <div class="space-y-3 font-mono text-[11px]">
+                            <div class="flex gap-4">
+                                <span class="text-slate-600">20:42:15</span>
+                                <span class="text-green-500">[INFO]</span>
+                                <span class="text-slate-300">Auth service scaled to 4 instances.</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <span class="text-slate-600">20:40:01</span>
+                                <span class="text-amber-500">[WARN]</span>
+                                <span class="text-slate-300">High memory usage on Node-B2.</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <span class="text-slate-600">20:38:44</span>
+                                <span class="text-green-500">[INFO]</span>
+                                <span class="text-slate-300">Daily health check report generated.</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <span class="text-slate-600">20:35:12</span>
+                                <span class="text-blue-500">[SYNC]</span>
+                                <span class="text-slate-300">Live map layers updated successfully.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                    <h2 class="font-bold uppercase text-sm tracking-widest text-slate-900 mb-6">Security Baseline</h2>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4">
+                            <div class="flex-1">
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-[11px] font-bold uppercase text-slate-500">Threat Shield</span>
+                                    <span class="text-[11px] font-bold text-slate-900">98%</span>
+                                </div>
+                                <div class="w-full bg-slate-100 h-1.5 rounded-full">
+                                    <div class="bg-red-600 h-full rounded-full" style="width: 98%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="flex-1">
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-[11px] font-bold uppercase text-slate-500">Encrypted Nodes</span>
+                                    <span class="text-[11px] font-bold text-slate-900">100%</span>
+                                </div>
+                                <div class="w-full bg-slate-100 h-1.5 rounded-full">
+                                    <div class="bg-green-500 h-full rounded-full" style="width: 100%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
